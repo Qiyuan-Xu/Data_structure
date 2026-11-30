@@ -1,0 +1,14 @@
+mkdir -p build
+g++ -I. -I../court_module_a -std=c++17 -O2 -Wall -Wextra -Wpedantic -Werror CaseSearch.cpp KmpMatcher.cpp ../court_module_a/CsvLoader.cpp examples/Demo.cpp -o build/module_c_demo
+mkdir -p build
+g++ -I. -I../court_module_a -std=c++17 -O2 -Wall -Wextra -Wpedantic -Werror CaseSearch.cpp KmpMatcher.cpp ../court_module_a/CsvLoader.cpp tests/TestModuleC.cpp -o build/module_c_tests
+mkdir -p build
+g++ -I. -I../court_module_a -std=c++17 -O2 -Wall -Wextra -Wpedantic -Werror CaseSearch.cpp KmpMatcher.cpp ../court_module_a/CsvLoader.cpp tests/ValidateRealData.cpp -o build/module_c_validate
+./build/module_c_tests "../court_module_a/examples/sample.csv"
+[通过] A/C 四条 CSV 联调样例。
+[通过] C1 前缀、精确匹配、空值、组合案由和编号规则。
+[通过] C2 双词 AND、重复词、UTF-8、全量检索及朴素参考。
+[通过] KMP 前缀表、多次回退、中文重叠、模式复用和空模式规则。
+[通过] 空字符串、ASCII 空白和全角空格输入拒绝。
+[通过] 800 组固定种子随机字符串：KMP、朴素算法与标准库对照。
+C1 / C2 全部通过，共 1708 项检查。

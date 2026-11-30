@@ -1,0 +1,8 @@
+{
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "build_flags": "-std=c++17 -O2 -Wall -Wextra -Wpedantic -Werror",
+  "algorithm": "C1 sequential prefix search; C2 handwritten KMP; naive retained as reference",
+  "dataset": "user uploaded 2024 Tianjin CSV, 12 files",
+  "real_validation_returncode": 0
+}
